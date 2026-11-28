@@ -1,11 +1,20 @@
 import { getAnimeResponse } from "@/libs/api-libs"
 import Image from "next/image"
 import VideoPlayer from "@/components/Utilities/VideoPlayer"
+import CollectionButton from "@/components/AnimeList/CollectionButton"
+import { authUserSession } from "@/libs/auth-libs"
+import prisma from "@/libs/prisma"
 
 const Page = async({ params }) => {
     const { id } = await params
-    const anime = await getAnimeResponse(`anime/${id}`, "")
+    const anime = await getAnimeResponse(`anime/${ id }`, "")
     // console.log(anime)
+    const user = await authUserSession()
+    console.log("~ file page.jsx ~ user :", user)
+    const collection = await prisma.collection.findFirst({
+        where: { user_email: user?.email, anime_mal_id: id}
+    })
+    console.log(collection)
 
     if (!anime?.data) {
         return <p className="text-warna-primary">Anime not found.</p>
@@ -15,6 +24,9 @@ const Page = async({ params }) => {
         <>
         <div className="pt-4 px-4">
             <h3 className="text-warna-primary text-2xl ">{anime.data.title} - {anime.data.year}</h3>
+            {!collection && user &&
+                  <CollectionButton anime_mal_id={id} user_email={user?.email} anime_image={anime.data.images.webp.image_url} anime_title={anime.data.title}/>
+            }
         </div>
         <div className="pt-4 px-4 flex gap-2 text-warna-primary overflow-x-auto">
             <div className="w-36 flex flex-col justify-center items-center rounded border border-warna-primary p-1">

@@ -14,7 +14,7 @@ export const UserActButton = async() => {
                 user ? 
                 <Link href="/user/dashboard" className="py-1">Dashboard</Link> : null
             }
-            <Link href={actURL} className="rounded-lg bg-warna-dark text-warna-accent py-1 px-4 inline-box">{actLabel}</Link>
+            <Link href={actURL} className="rounded-md bg-warna-dark text-warna-accent py-1 px-4 inline-box">{actLabel}</Link>
         </div>
     )
 }

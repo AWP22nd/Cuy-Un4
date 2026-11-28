@@ -4,11 +4,11 @@ import Github from "next-auth/providers/github";
 export const authOption = {
     providers: [
         Github({
-            clientId: process.env.GITHUB_CLIENT,
-            clientSecret: process.env.GITHUB_SECRET
+            clientId: process.env.AUTH_GITHUB_ID,
+            clientSecret: process.env.AUTH_GITHUB_SECRET
         })
     ],
-    secret: process.env.NEXTAUTH_SECRET
+    secret: process.env.AUTH_SECRET
 }
 
 const handler = NextAuth(authOption)

@@ -11,6 +11,11 @@ const VideoPlayer = ({ youtubeId }) => {
         setIsOpen((prevState) => !prevState)
     }
 
+    // Jangan render apa pun jika anime tidak punya trailer
+    if (!youtubeId) {
+        return null
+    }
+
     const option = {
         width: "300",
         height: "250"
@@ -25,7 +30,7 @@ const VideoPlayer = ({ youtubeId }) => {
                     <XCircleIcon size={28} />
                 </button>
                 <YouTube videoId={youtubeId} onReady={(event) => event.target.pauseVideo()}
-                opts={option}/>
+                opts={option} onError={() => console.error("YouTube player error")}/>
             </div>
         )
     }
