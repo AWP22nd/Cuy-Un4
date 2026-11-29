@@ -10,7 +10,7 @@ const Page = async() => {
     return (
     <div className="text-warna-primary flex items-center gap-6">
         <div className="px-4 py-4">
-            <Image src={user.image} alt="..." width={130} height={130} className="rounded-full border border-warna-accent" />
+            <Image src={user.image} alt="..." width={100} height={100} className="rounded-full border border-warna-accent" />
         </div>
         <div>
             <h3 className="text-2xl font-bold mb-10">Dashboard</h3>

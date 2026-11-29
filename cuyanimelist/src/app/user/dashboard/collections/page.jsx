@@ -13,13 +13,13 @@ const Page = async() => {
     return (
         <section className="mt-4 px-4 w-full">
             <Header title={"My Collections"}/>
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div className=" grid gap-8 sm:grid-cols-4 lg:grid-cols-6">
                 {collection.map((collect, index) => {
                     return(
                         <Link key={index} href={`/anime/${collect.anime_mal_id}`}
                         className="relative">
-                        <Image src={collect.anime_image } alt="" width={250} height={250} className="w-full"/>
-                        <div className="absolute flex items-center justify-center bottom-0 w-full bg-warna-accent h-16">
+                        <Image src={collect.anime_image } alt="" width={100} height={100} className="w-full"/>
+                        <div className="absolute flex items-center justify-center bottom-0 w-full bg-warna-accent h-16 rounded-sm border">
                         <h5 className="text-xl text-center">{collect.anime_title}</h5>
                         </div>
                         </Link>
