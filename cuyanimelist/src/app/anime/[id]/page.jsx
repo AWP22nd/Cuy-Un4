@@ -4,6 +4,7 @@ import VideoPlayer from "@/components/Utilities/VideoPlayer"
 import CollectionButton from "@/components/AnimeList/CollectionButton"
 import { authUserSession } from "@/libs/auth-libs"
 import prisma from "@/libs/prisma"
+import CommentInput from "@/components/AnimeList/CommentInput"
 
 const Page = async({ params }) => {
     const { id } = await params
@@ -22,13 +23,13 @@ const Page = async({ params }) => {
 
     return (
         <>
-        <div className="pt-4 px-4">
+        <div className="pt-4 px-8">
             <h3 className="text-warna-primary text-2xl ">{anime.data.title} - {anime.data.year}</h3>
             {!collection && user &&
                   <CollectionButton anime_mal_id={id} user_email={user?.email} anime_image={anime.data.images.webp.image_url} anime_title={anime.data.title}/>
             }
         </div>
-        <div className="pt-4 px-4 flex gap-2 text-warna-primary overflow-x-auto">
+        <div className="pt-4 px-8 py-4 flex gap-2 text-warna-primary overflow-x-auto">
             <div className="w-36 flex flex-col justify-center items-center rounded border border-warna-primary p-1">
                 <h3>LEADERBOARD</h3>
                 <p>{anime.data.rank}</p>
@@ -46,11 +47,14 @@ const Page = async({ params }) => {
                 <p>{anime.data.members}</p>
             </div>
         </div>
-        <div className="pt-4 px-4 flex sm:flex-nowrap flex-wrap gap-2 text-warna-primary">
+        <div className="pt-4 px-8 flex sm:flex-nowrap flex-wrap gap-2 text-warna-primary">
             <Image src = {anime.data.images.webp.image_url} alt = {anime.data.images.jpg.image_url} 
             width = {250} height={250} className="w-full rounded object-cover"/>
 
-            <p className="text-justify text-l">{anime.data.synopsis}</p>
+            <p className="px-4 text-justify text-l">{anime.data.synopsis}</p>
+        </div>
+        <div className="px-8 py-8">
+            <CommentInput anime_mal_id={id} user_email={user?.email} username={user?.name}/>
         </div>
 
         <div>
