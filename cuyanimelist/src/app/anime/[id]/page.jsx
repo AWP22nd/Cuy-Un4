@@ -54,7 +54,7 @@ const Page = async({ params }) => {
             <p className="px-4 text-justify text-l">{anime.data.synopsis}</p>
         </div>
         <div className="px-8 py-8">
-            <CommentInput anime_mal_id={id} user_email={user?.email} username={user?.name}/>
+            <CommentInput anime_mal_id={id} user_email={user?.email} username={user?.name} anime_title={anime.data.title}/>
         </div>
 
         <div>
