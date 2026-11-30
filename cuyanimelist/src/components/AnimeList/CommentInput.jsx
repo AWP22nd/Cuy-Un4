@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 
-const CommentInput = ({ anime_mal_id, user_email, username }) => {
+const CommentInput = ({ anime_mal_id, user_email, username, anime_title }) => {
     const [ comment, setComment ] = useState("")
     const [isCreated, setIsCreated] = useState(false)
 
@@ -13,7 +13,7 @@ const CommentInput = ({ anime_mal_id, user_email, username }) => {
     const HandlePost = async(event) => {
         event.preventDefault()
 
-        const data = { anime_mal_id, user_email, username, comment }
+        const data = { anime_mal_id, user_email, username, comment, anime_title }
 
         const response = await fetch("/api/v1/comment",
             { method: "POST",
