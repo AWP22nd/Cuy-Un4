@@ -23,6 +23,6 @@ model Comment {
   user_email            String
   username              String
   comment               String
+  anime_title           String
 
-  @@unique([user_email, anime_mal_id])
 }
