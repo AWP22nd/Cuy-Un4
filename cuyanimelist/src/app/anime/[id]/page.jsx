@@ -56,7 +56,9 @@ const Page = async({ params }) => {
         </div>
         <div className="px-8 py-8">
             <h3 className="text-warna-primary text-xl mb-4">Comment</h3>
-            <CommentBox anime_mal_id={id}/>
+            <div className="py-4">
+            <CommentBox anime_mal_id={id} className=""/>
+            </div>
             <CommentInput anime_mal_id={id} user_email={user?.email} username={user?.name} anime_title={anime.data.title}/>
         </div>
 
