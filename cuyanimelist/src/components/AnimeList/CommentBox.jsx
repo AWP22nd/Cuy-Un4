@@ -1,0 +1,22 @@
+import prisma from '@/libs/prisma'
+import React from 'react'
+
+const CommentBox = async({ anime_mal_id }) => {
+    const comment = await prisma.comment.findMany({where: { anime_mal_id } });
+    // console.log(comment)
+
+  return (
+    <div className='grid grid-cols-4 gap-3 mb-8'>
+        {comment.map(comment => {
+            return (
+                <div key={comment.id} className="text-warna-dark bg-warna-primary p-4">
+                    <p>{comment.username}</p>
+                    <p>{comment.comment}</p>
+                </div>
+            )
+        })}
+    </div>
+  )
+}
+
+export default CommentBox
