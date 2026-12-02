@@ -11,9 +11,9 @@ const Page = async() => {
     console.log({ collection })
 
     return (
-        <section className="mt-4 px-4 w-full">
+        <section className="mt-4 px-4 py-4 w-full">
             <Header title={"My Collections"}/>
-            <div className=" grid gap-8 sm:grid-cols-4 lg:grid-cols-6">
+            <div className=" grid gap-8 sm:grid-cols-4 lg:grid-cols-6 py-4">
                 {collection.map((collect, index) => {
                     return(
                         <Link key={index} href={`/anime/${collect.anime_mal_id}`}
